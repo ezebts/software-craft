@@ -1,0 +1,5 @@
+Implement change `{{ref}}` from the brief in this development.
+Do not widen scope beyond what the brief and user agreed. Work test-first when the project has tests.
+Commit following the project's guidelines.
+
+{{request}}

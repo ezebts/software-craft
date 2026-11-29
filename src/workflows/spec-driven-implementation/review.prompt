@@ -1,0 +1,7 @@
+Verify the implementation for OpenSpec change `{{ref}}`.
+Use the openspec-verify-change skill for `{{ref}}`.
+Also run the project's tests and verification tools.
+When `tasks.graph` exists and you return `request_changes`, write one task id per line to `.sc/rework` in the change worktree (ids must exist in `tasks.graph`) before your RESULT block.
+Report approve, request_changes, or blocked.
+
+{{request}}

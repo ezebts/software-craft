@@ -1,0 +1,4 @@
+Verify the implementation for change `{{ref}}` against the brief in this worktree.
+Run the project's tests and verification tools. Report approve, request_changes, or blocked.
+
+{{request}}

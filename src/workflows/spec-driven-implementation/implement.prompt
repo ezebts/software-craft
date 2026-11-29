@@ -1,0 +1,5 @@
+The plan is the OpenSpec change `{{ref}}`.
+Use the openspec-apply-change skill for `{{ref}}` and mark each task in tasks.md as you complete it.
+Work test-first. Commit following the project's guidelines.
+
+{{request}}

@@ -1,0 +1,5 @@
+Design the solution for change `{{ref}}`.
+Leave the plan in this worktree's planning artifacts so implement and review can continue without your chat history.
+Create the git branch for this change if HEAD is still detached, following the project's branch naming conventions.
+
+{{request}}

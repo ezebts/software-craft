@@ -1,0 +1,26 @@
+# Software Craft settings for this project.
+# Under a tool dir (e.g. .pi/software-craft/settings) this rides on that folder's ignore.
+# At the project root, init gitignores it. Uncomment and fill in what you need.
+
+# Model each harness role uses, as provider/model.
+# HARNESS_SOFTWARE_OWNER=anthropic/claude-sonnet-4-6:medium
+# HARNESS_SOFTWARE_ARCHITECT=anthropic/claude-sonnet-4-6:high
+# HARNESS_SOFTWARE_CODER=deepseek/deepseek-flash:low
+# HARNESS_SOFTWARE_QA=deepseek/deepseek-flash:xhigh
+# Optional. Empty means the same model as HARNESS_SOFTWARE_CODER.
+# HARNESS_SOFTWARE_QA=
+
+# Implementation workflow the owner starts for new work (default spec-driven-implementation).
+# HARNESS_WORKFLOW=spec-driven-implementation
+
+# Max seconds to wait for an agent step in tmux before failing with diagnostics (default 1800).
+# HARNESS_AGENT_TIMEOUT_SECONDS=1800
+
+# Max parallel coders for spec-driven implement when tasks.graph exists (default 4). Use 1 for serial.
+# HARNESS_CODER_LIMIT=4
+
+# Optional. Absolute paths that replace a command's default prompt for this project.
+# HARNESS_PROMPT_DESIGN=
+# HARNESS_PROMPT_IMPLEMENT=
+# HARNESS_PROMPT_REVIEW=
+# HARNESS_PROMPT_FINALIZE=

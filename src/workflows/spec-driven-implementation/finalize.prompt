@@ -1,0 +1,8 @@
+Change `{{ref}}` is approved for delivery from this worktree.
+
+Archive OpenSpec change `{{ref}}` with the openspec-archive-change skill.
+Commit following the project guidelines, push the branch, and open the pull or merge request using whichever tools you have (for example `gh`, `glab`, the host web UI, or project scripts). Follow PR templates and conventions from the project docs.
+
+If no tool can open a PR, put the URL to create one in SUMMARY. If push fails, respond with RESULT blocked ON environment and say why.
+
+{{request}}

@@ -1,0 +1,12 @@
+Design the solution for OpenSpec change `{{ref}}`.
+Use the openspec-explore skill when you need orientation.
+If the change does not exist yet, run `openspec new change "{{ref}}"` and complete artifacts with the openspec-propose skill.
+If it already exists, use openspec-update-change.
+Create the git branch for this change if HEAD is still detached, following the project's branch naming conventions.
+Add `openspec/changes/{{ref}}/tasks.graph`: one line per task as `id | deps | paths` (comma-separated deps and paths; empty middle field when there are no deps). Example:
+`t1 | | src/a.py`
+`t2 | t1 | src/b.py`
+Ensure `tasks.md` lists the same task ids.
+Commit the planning artifacts following the project's guidelines.
+
+{{request}}

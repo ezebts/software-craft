@@ -1,0 +1,107 @@
+#!/bin/bash
+set -euo pipefail
+
+# shellcheck source=../src/shared/settings.sh
+source "$(dirname "$(readlink -f "$0")")/../src/shared/settings.sh"
+# shellcheck source=../backends/shared/gitignore.sh
+source "$BACKENDS_DIR/shared/gitignore.sh"
+
+list_backends() {
+    local d name
+    for d in "$BACKENDS_DIR"/*/; do
+        [ -d "$d" ] || continue
+        name="$(basename "$d")"
+        [ "$name" = shared ] && continue
+        [ -f "$d/install.sh" ] || continue
+        printf '%s\n' "$name"
+    done
+}
+
+show_help() {
+    cat <<EOF
+software-craft help
+software-craft init <backend>
+software-craft settings
+software-craft sc [--backend <name>] "<message>"
+
+Backends:
+EOF
+    list_backends | sed 's/^/  /'
+}
+
+run_sc() {
+    SC_OWNER_ATTACH=1 "$COMMANDS_DIR/open-session/command.sh" "$@"
+}
+
+# Refresh SETTINGS_FILE / INDEX_DIR after a backend install creates the tool state dir.
+refresh_project_paths() {
+    sc_resolve_project_paths
+}
+
+ensure_settings_file() {
+    if [ -f "$SETTINGS_FILE" ]; then
+        return 0
+    fi
+    if [ "$SETTINGS_FILE" != "$PROJECT_ROOT/.software-craft" ] && [ -f "$PROJECT_ROOT/.software-craft" ]; then
+        mkdir -p "$(dirname "$SETTINGS_FILE")"
+        mv "$PROJECT_ROOT/.software-craft" "$SETTINGS_FILE"
+        return 0
+    fi
+    mkdir -p "$(dirname "$SETTINGS_FILE")"
+    cp "$SETTINGS_TEMPLATE" "$SETTINGS_FILE"
+}
+
+# Prefer the tool dir (ignored with the tool). Root + gitignore only as fallback.
+write_core_gitignore() {
+    local backend="${1:-$PROJECT_BACKEND}"
+    if [ -n "$TOOL_STATE_DIR" ]; then
+        : | sc_write_gitignore_block "$PROJECT_ROOT" core
+        : | sc_write_gitignore_block "$PROJECT_ROOT" "$backend"
+        return 0
+    fi
+    printf '%s\n' '.software-craft' '.harness-index/' | sc_write_gitignore_block "$PROJECT_ROOT" core
+}
+
+init_project() {
+    local backend="${1:-}" install
+    if [ -z "$backend" ]; then
+        show_help >&2
+        exit 1
+    fi
+    install="$BACKENDS_DIR/$backend/install.sh"
+    [ -f "$install" ] || sc_die "unknown backend '$backend'"
+    sc_require_pinned openspec
+    bash "$install" "$PROJECT_ROOT"
+    refresh_project_paths
+    PROJECT_BACKEND="$backend"
+    ensure_settings_file
+    write_core_gitignore "$backend"
+    sc_init_openspec "$backend"
+}
+
+show_settings() {
+    local name value
+    for name in $SETTINGS; do
+        eval "value=\${$name:-}"
+        if [ -z "$value" ]; then
+            printf '%s=(not set)\n' "$name"
+        else
+            printf '%s=%s\n' "$name" "$value"
+        fi
+    done
+}
+
+cmd="${1:-help}"
+case "$cmd" in
+    help|-h|--help) show_help ;;
+    init)
+        shift
+        init_project "${1:-}"
+        ;;
+    settings) show_settings ;;
+    sc)
+        shift
+        run_sc "$@"
+        ;;
+    *) sc_die "unknown command '$cmd'" ;;
+esac

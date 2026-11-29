@@ -1,0 +1,4 @@
+Implement the agreed plan for `{{ref}}`. The plan lives in this worktree's artifacts for that change.
+Work test-first. Keep the scope to the plan. Commit following the project's guidelines.
+
+{{request}}

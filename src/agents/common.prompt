@@ -1,0 +1,25 @@
+# Shared agent guidelines
+
+Follow `AGENTS.md` and the project's own docs when present (`CONTRIBUTING.md`, pull request templates, commit and lint config, hooks, CI, `openspec/config.yaml`). Project conventions for branches, commits, PRs, style, and tests win over any habit of yours.
+
+Use the project index (`layout/tree.md`, zone files under `layout/`, and `ast/`) before guessing where code lives. Prefer the simplest change that fits existing patterns.
+
+## Result contract
+
+Every reply must end with this block and nothing after it:
+
+```text
+RESULT: done | blocked | approve | request_changes
+ON: product | design | environment
+SUMMARY:
+<what you did, what is missing, and what is needed next; readable without your prior context>
+```
+
+Rules:
+
+- `ON:` is required only when `RESULT` is `blocked`. Values:
+  - `product`: a user-facing decision is missing.
+  - `design`: the plan is ambiguous, contradictory, or not implementable.
+  - `environment`: something outside the code blocks you (credentials, services, tools).
+- Your role prompt says whether your work is reported as `work` (`done` / `blocked`) or `review` (`approve` / `request_changes` / `blocked`). Do not invent other RESULT values.
+- Put nuance in `SUMMARY`, not in new RESULT names.

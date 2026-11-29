@@ -1,0 +1,10 @@
+Implement exactly one task from the OpenSpec change `{{ref}}`.
+
+Task id: `{{task_id}}`
+Allowed paths (do not edit outside these): {{task_paths}}
+
+Use the openspec-apply-change skill only as needed to mark this task done in tasks.md.
+Work test-first when the project has tests for these paths.
+Commit on this worktree's branch following the project's guidelines. Do not merge or rebase onto other task branches.
+
+{{request}}
